@@ -14,3 +14,14 @@ db.sqlite3
 # Ignore any IDE or editor-specific files
 .vscode/
 .idea/
+
+# Virtual environments (create one per machine; never commit)
+venv/
+.venv/
+
+# collectstatic output (built on the server)
+staticfiles/
+
+# Local databases
+*.sqlite3-journal
+M_Tax/db.sqlite3

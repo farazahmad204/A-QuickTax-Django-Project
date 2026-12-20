@@ -1,10 +1,6 @@
 {% extends './base.html' %}
 {% load static %}
 
-{% block title %} 
-Sales and Use Tax Services | A-QuickTax - Expert Tax Solutions
-{% endblock %}
-
 {% block content %}
 
 <!-- Services Section -->
@@ -61,7 +57,7 @@ Sales and Use Tax Services | A-QuickTax - Expert Tax Solutions
       </div>
       
       <div class="col-lg-6">
-        <img src="{% static 'images/sales_and_use_tax_Service.jpg' %}" class="d-block w-100 h-50 blurred-bg" alt="Sales and Use Tax Services - A-QuickTax">
+        <img src="{% static 'images/sales_and_use_tax_service.webp' %}" class="d-block w-100 h-50 blurred-bg" alt="Sales and use tax compliance for U.S. businesses" width="696" height="650" loading="lazy">
       </div>
     </div>
   </div>
@@ -72,7 +68,7 @@ Sales and Use Tax Services | A-QuickTax - Expert Tax Solutions
         <p class="highlight text-center">
           <strong>Get Started Today:</strong> Ready to relieve the stress of managing your sales taxes? 
           <a class="btn btn-dark" href="mailto:admin@aquicktax.com?subject=Inquiry%20about%20services&body=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20sales%20tax%20services.">Contact us via email</a> 
-          or <a class="btn btn-dark" href="https://wa.me/0923291974637" target="_blank">Chat with us on WhatsApp!</a> 
+          or <a class="btn btn-dark" href="https://wa.me/16235266769" target="_blank" rel="noopener">Chat with us on WhatsApp!</a> 
           or send us a query, and our team will contact you! 
           <a class="btn btn-dark" href="{% url 'contact_us' %}">Contact us</a> today to schedule a consultation and learn more about our expert sales tax services.
         </p>
@@ -80,5 +76,7 @@ Sales and Use Tax Services | A-QuickTax - Expert Tax Solutions
     </div>
   </div>
 </section>
+
+{% include './_related_services.html' %}
 
 {% endblock %}
