@@ -11,12 +11,6 @@ from django.db import IntegrityError
 
 EMAIL_HOST_USER = 'Admin@aquicktax.com'
 
-username = None
-user_message=None
-user_mobile=None
-user_email=None
-
-
 def generate_unique_slug(username):
     # Generate a base slug based on the username
     slug = slugify(username)
@@ -36,32 +30,24 @@ def generate_unique_slug(username):
 
 
 
-def send_emails(request, user_email='None'):
+def send_emails(name, user_email, mobile, message):
+    """Send the confirmation email to the visitor, copying the office inbox."""
     try:
-        emails = Mail.objects.values_list('email', flat=True)  # Get all emails from Mail model
         subject = 'Thank You for Your Inquiry - We’re Here to Help!'
-        # Render HTML email content using the provided template
         message_html = render_to_string('mdottax/pages/email.html', {
-        'subject': subject,
-        'message': user_message,
-        'name': username,
-        'mobile':user_mobile,
-        'email':user_email
+            'subject': subject,
+            'message': message,
+            'name': name,
+            'mobile': mobile,
+            'email': user_email,
         })
-        
-        # Send the email
-        send_mail(subject, user_message, EMAIL_HOST_USER, [user_email,'Admin@aquicktax.com'], html_message=message_html)
-               
-
+        send_mail(subject, message, EMAIL_HOST_USER, [user_email, 'Admin@aquicktax.com'],
+                  html_message=message_html)
     except Exception as e:
         print(f"Error while sending emails: {e}")
-        # Handle error appropriately if needed
 
-    return None
 
 def contact_us(request):
-    global username,user_message,user_mobile,user_email
-
     if request.method == 'POST':
         # Object for the form
         form = ContactUsForm(request.POST)
@@ -92,7 +78,7 @@ def contact_us(request):
                 messages.success(request, success_message)
 
                 # Call function to send email
-                send_emails(request, user_email)
+                send_emails(username, user_email, user_mobile, user_message)
                 # Redirect to a success page
                 return redirect('contact_us')
 
@@ -106,4 +92,9 @@ def contact_us(request):
     else:
         form = ContactUsForm()
 
-    return render(request, 'mdottax/pages/contact_us.html', {'form': form})
+    return render(request, 'mdottax/pages/contact_us.html', {
+        'form': form,
+        'page_title': 'Contact A-QuickTax | Tax & Bookkeeping Help',
+        'page_description': 'Contact A-QuickTax LLC in St. Petersburg, FL for tax preparation, bookkeeping and '
+                            'accounting help. Call +1 (623) 526-6769 or send us a message.',
+    })
