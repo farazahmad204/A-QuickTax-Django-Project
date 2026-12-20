@@ -2,10 +2,6 @@
 
 {% load static %}
 
-{% block title %} 
-Business Tax Services | Tax Planning & Preparation for LLC, Corporations & Non-Profits - A-QuickTax
-{% endblock %}
-
 {% block meta %}
   <meta name="description" content="A-QuickTax offers expert business tax services, including tax preparation for LLCs, corporations, and non-profits. Save time, stay compliant, and reduce your tax burden. Contact us today!" />
   <script type="application/ld+json">
@@ -86,7 +82,7 @@ Business Tax Services | Tax Planning & Preparation for LLC, Corporations & Non-P
       </div>        
       
       <div class="col-lg-6">
-        <img src="{% static 'images/corporate_tax_new_img.jpg' %}" class="d-block w-100 h-50 blurred-bg" alt="Business Tax Preparation Services for Corporations and LLCs" />
+        <img src="{% static 'images/corporate_tax_new_img.webp' %}" class="d-block w-100 h-50 blurred-bg" alt="Business tax preparation for corporations and LLCs" width="592" height="333" loading="lazy">
       </div>
     </div>
   </div>
@@ -99,7 +95,7 @@ Business Tax Services | Tax Planning & Preparation for LLC, Corporations & Non-P
           <strong>Get Started Today:</strong> Ready to take the stress out of managing your finances?
           <a class="btn btn-dark" href="mailto:admin@aquicktax.com?subject=Inquiry%20about%20services&body=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20services.">Contact us via email</a>
           or Call us 
-          <a class="btn btn-dark" href="https://wa.me/0923291974637" target="_blank">Chat with us on WhatsApp!</a> 
+          <a class="btn btn-dark" href="https://wa.me/16235266769" target="_blank" rel="noopener">Chat with us on WhatsApp!</a> 
           or send a Query, our team will contact you!
           <a class="btn btn-dark" href="{% url 'contact_us' %}">Contact us</a> 
           today to schedule a consultation and learn more.
@@ -119,5 +115,7 @@ Business Tax Services | Tax Planning & Preparation for LLC, Corporations & Non-P
   </div>
 
 </section>
+
+{% include './_related_services.html' %}
 
 {% endblock %}

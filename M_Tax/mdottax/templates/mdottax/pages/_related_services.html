@@ -1,0 +1,12 @@
+{% with current=request.resolver_match.url_name %}
+<section class="container my-5" aria-labelledby="related-services-heading">
+  <h2 id="related-services-heading" class="h4 mb-3">Related Services</h2>
+  <ul class="list-inline mb-0">
+    {% if current != 'bookeeping_service' %}<li class="list-inline-item mb-2"><a class="btn btn-outline-success" href="{% url 'bookeeping_service' %}">Bookkeeping Services</a></li>{% endif %}
+    {% if current != 'business_tax_service' %}<li class="list-inline-item mb-2"><a class="btn btn-outline-success" href="{% url 'business_tax_service' %}">Business Tax Preparation</a></li>{% endif %}
+    {% if current != 'income_tax_service' %}<li class="list-inline-item mb-2"><a class="btn btn-outline-success" href="{% url 'income_tax_service' %}">Individual Income Tax</a></li>{% endif %}
+    {% if current != 'sales_and_use_tax_Service' %}<li class="list-inline-item mb-2"><a class="btn btn-outline-success" href="{% url 'sales_and_use_tax_Service' %}">Sales and Use Tax</a></li>{% endif %}
+    {% if current != 'accounting_taxation_outsourcing' %}<li class="list-inline-item mb-2"><a class="btn btn-outline-success" href="{% url 'accounting_taxation_outsourcing' %}">Outsourcing for CPA Firms</a></li>{% endif %}
+  </ul>
+</section>
+{% endwith %}

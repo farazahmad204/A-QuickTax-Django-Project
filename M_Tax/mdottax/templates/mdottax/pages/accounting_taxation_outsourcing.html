@@ -1,10 +1,6 @@
 {% extends './base.html' %}
 {% load static %}
 
-{% block title %} 
-Accounting & Taxation Outsourcing for U.S Business | A-QuickTax - Expert U.S. Tax and Legal Solutions
-{% endblock %}
-
 {% block content %}
 
 <!-- Services Section -->
@@ -25,9 +21,9 @@ Accounting & Taxation Outsourcing for U.S Business | A-QuickTax - Expert U.S. Ta
     </div>
 
     <div class="col-lg-6 p-0">
-      <img src="{% static 'images/_old_business_formation_and_ITIN_img.png' %}" 
-           class="img-fluid w-100" 
-           alt="Accounting and Taxation Services for U.S. Businesses - A-QuickTax">
+      <img src="{% static 'images/_old_business_formation_and_itin_img.webp' %}" 
+           class="img-fluid w-100" width="1024" height="1024" loading="lazy"
+           alt="Accounting and tax outsourcing services for U.S. CPA firms">
     </div>
   </div>
 </div>
@@ -39,8 +35,8 @@ Accounting & Taxation Outsourcing for U.S Business | A-QuickTax - Expert U.S. Ta
       <div class="col-12">
         <p class="highlight text-center">
          <strong>Get Started Today:</strong> Ready to streamline your accounting and stay compliant with U.S. tax laws? Contact us for expert assistance with outsourced accounting, tax filing, and financial compliance services.
-          <a class="btn btn-dark" href="mailto:admin@aquicktax.com?subject=Inquiry%20about%20Business%20Formation%20or%20ITIN%20Services&body=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20business%20formation%20or%20ITIN%20services.">Contact us via email</a> 
-          or <a class="btn btn-dark" href="https://wa.me/0923291974637" target="_blank">Chat with us on WhatsApp!</a> 
+          <a class="btn btn-dark" href="mailto:admin@aquicktax.com?subject=Inquiry%20about%20Accounting%20and%20Tax%20Outsourcing&body=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20accounting%20and%20tax%20outsourcing%20services.">Contact us via email</a> 
+          or <a class="btn btn-dark" href="https://wa.me/16235266769" target="_blank" rel="noopener">Chat with us on WhatsApp!</a> 
           or send a query, and our team will contact you promptly. 
           <a class="btn btn-dark" href="{% url 'contact_us' %}">Contact us</a> today to schedule a consultation and learn more.
         </p>
@@ -49,5 +45,7 @@ Accounting & Taxation Outsourcing for U.S Business | A-QuickTax - Expert U.S. Ta
   </div>
 
 </section>
+
+{% include './_related_services.html' %}
 
 {% endblock %}
