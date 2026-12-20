@@ -19,12 +19,21 @@ from django.urls import path, include
 
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.sitemaps.views import sitemap
+from django.views.decorators.cache import cache_page
+
+from mdottax.sitemaps import StaticPageSitemap
+from mdottax.views import robots_txt
 
 
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    path('robots.txt', robots_txt, name='robots_txt'),
+    path('sitemap.xml', cache_page(86400)(sitemap), {'sitemaps': {'pages': StaticPageSitemap}},
+         name='django.contrib.sitemaps.views.sitemap'),
     
     path('',include('mdottax.urls')),
     
@@ -34,3 +43,5 @@ urlpatterns = [
 
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler404 = 'mdottax.views.page_not_found'

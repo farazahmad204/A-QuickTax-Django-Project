@@ -36,9 +36,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Read from the environment so production never runs with DEBUG on by accident.
+# Set DJANGO_DEBUG=True in your local .env for development.
+DEBUG = os.getenv('DJANGO_DEBUG', 'False').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [
+    h.strip() for h in os.getenv(
+        'DJANGO_ALLOWED_HOSTS',
+        'aquicktax.com,www.aquicktax.com,localhost,127.0.0.1',
+    ).split(',') if h.strip()
+]
+
+# Canonical site address used for SEO tags, sitemap and structured data.
+SITE_URL = os.getenv('SITE_URL', 'https://www.aquicktax.com').rstrip('/')
 
 
 # Application definition
@@ -50,6 +60,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
 
     'mdottax', #mdottax main app
 
@@ -79,6 +90,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'mdottax.context_processors.seo',
             ],
         },
     },
@@ -136,7 +148,8 @@ STATIC_URL = '/static/'
 
 STATICFILES_DIRS= [BASE_DIR/ 'static']
 
-#STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+# Where `manage.py collectstatic` gathers files for nginx to serve in production.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 
@@ -169,5 +182,15 @@ EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
 
 
-# Optional: Enable debug output
-EMAIL_DEBUG = True
+# Fail fast instead of hanging the request if the mail server is slow.
+EMAIL_TIMEOUT = 15
+
+
+# Production security settings (only active when DEBUG is off).
+if not DEBUG:
+    # nginx terminates HTTPS and forwards the original scheme in this header.
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    CSRF_TRUSTED_ORIGINS = ['https://aquicktax.com', 'https://www.aquicktax.com']
+    SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
