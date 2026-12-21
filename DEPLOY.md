@@ -1,115 +1,100 @@
-# Deploying A-QuickTax to the Hostinger VPS
+# Deploying A-QuickTax to the VPS
 
-These steps update the live site (Ubuntu + nginx + gunicorn) after merging changes into `main`.
-Replace the placeholders in `<angle brackets>` with your real paths and service names.
+Stack: Ubuntu, nginx, gunicorn (systemd), PostgreSQL.
+Replace the placeholders in `<angle brackets>`. Never commit real passwords or keys.
 
-## 1. Check the server copy before pulling
+## 1. Back up first
 
 ```bash
-cd <path-to-repo>            # e.g. /home/<user>/A-QuickTax-Django-Project
-git status
+cd <path-to-repo>
+B=~/deploy-backup-$(date +%F-%H%M); mkdir -m 700 "$B"
+cp .env M_Tax/M_Tax/settings.py /etc/nginx/sites-available/<site> "$B"/
+cp -a <nginx-static-dir> "$B"/static
+sudo -u postgres pg_dump <db-name> > "$B"/database.sql
+git rev-parse HEAD > "$B"/commit.txt
 ```
-
-- If `M_Tax/M_Tax/settings.py` shows as **modified**, the server has its own settings edits.
-  Save a copy (`cp M_Tax/M_Tax/settings.py ~/settings.server.bak`), then `git checkout M_Tax/M_Tax/settings.py`.
-  The new settings read everything server-specific from `.env` (step 2), so the edits should no longer be needed.
-- The `venv/` folder is no longer tracked in git. If your server's virtualenv lives in `venv/` inside the repo,
-  back it up first: `cp venv/pyvenv.cfg ~/pyvenv.cfg.bak`. If `git pull` removes it, restore it with
-  `cp ~/pyvenv.cfg.bak venv/pyvenv.cfg`. Or recreate it: `python3 -m venv venv`.
 
 ## 2. Server `.env`
 
-The `.env` file sits next to `manage.py` (`M_Tax/.env`) and is never committed. It must contain:
+All server-specific settings live here, so `settings.py` needs no edits on the server:
 
 ```ini
-DJANGO_SECRET_KEY=<long random string>
+DJANGO_SECRET_KEY=<keep the existing value>
 DJANGO_DEBUG=False
 DJANGO_ALLOWED_HOSTS=aquicktax.com,www.aquicktax.com
+DJANGO_STATIC_ROOT=<nginx-static-dir>
 SITE_URL=https://www.aquicktax.com
+DB_NAME=<database>
+DB_USER=<user>
+DB_PASSWORD=<password>
+DB_HOST=localhost
+DB_PORT=5432
 EMAIL_HOST_USER=<mailbox used to send>
 EMAIL_HOST_PASSWORD=<mailbox password>
 ```
 
-To make a new secret key: `python3 -c "import secrets; print(secrets.token_urlsafe(50))"`
+**`DB_NAME` must be set.** Without it the site uses a local SQLite file instead of PostgreSQL.
+`DJANGO_STATIC_ROOT` must be the folder that nginx's `location /static/` points to, and nginx must be able
+to read it (a folder under `/root` will not work).
 
-## 3. Pull and build
+## 3. Update the code
 
 ```bash
-git pull origin main
-source venv/bin/activate
+git checkout -- M_Tax/M_Tax/settings.py      # only after confirming .env has every value above
+git pull --ff-only origin main
+source <virtualenv>/bin/activate
 pip install -r M_Tax/requirements.txt
 cd M_Tax
-python manage.py migrate
-python manage.py collectstatic --noinput     # copies files into M_Tax/staticfiles/
-python manage.py check --deploy
-sudo systemctl restart <gunicorn-service-name>
+python manage.py check
+python manage.py shell -c "from django.db import connection; print(connection.vendor)"   # must print postgresql
+python manage.py migrate --plan               # review, then run: python manage.py migrate
+python manage.py collectstatic --noinput
+sudo systemctl restart gunicorn
 ```
 
-## 4. nginx changes (one-time)
+## 4. nginx (one-time)
 
-Edit your site file (usually `/etc/nginx/sites-available/<site>`):
+In the HTTPS block, change `server_name` to `www.aquicktax.com` only, and add caching to `/static/`:
 
 ```nginx
-# Send aquicktax.com (no www) to the www address. This fixes today's "400 Bad Request".
+location /static/ {
+    alias <nginx-static-dir>/;
+    expires 30d;
+}
+```
+
+Add a separate block that sends the bare domain to www:
+
+```nginx
 server {
     listen 443 ssl;
     server_name aquicktax.com;
-    ssl_certificate     <same cert path as the www block>;
-    ssl_certificate_key <same key path as the www block>;
+    ssl_certificate     <same as the www block>;
+    ssl_certificate_key <same as the www block>;
     return 301 https://www.aquicktax.com$request_uri;
 }
-
-server {
-    listen 443 ssl;
-    server_name www.aquicktax.com;
-    # ... existing ssl lines ...
-
-    # Serve static files directly from nginx with a 30-day browser cache
-    location /static/ {
-        alias <path-to-repo>/M_Tax/staticfiles/;
-        expires 30d;
-        add_header Cache-Control "public";
-        access_log off;
-    }
-
-    location / {
-        proxy_pass http://<gunicorn socket or 127.0.0.1:8000>;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
 ```
 
-The certificate must cover `aquicktax.com` as well as `www.aquicktax.com`. If it doesn't:
-`sudo certbot --nginx -d aquicktax.com -d www.aquicktax.com`
+In `/etc/nginx/nginx.conf`, uncomment the `gzip_types` line. Then run `sudo nginx -t && sudo systemctl reload nginx`.
 
-Enable gzip for CSS/JS/SVG (in `/etc/nginx/nginx.conf`, inside `http { }`):
-
-```nginx
-gzip on;
-gzip_types text/css application/javascript image/svg+xml application/xml text/plain;
-```
-
-Apply:
-
-```bash
-sudo nginx -t && sudo systemctl reload nginx
-```
+Static files are cached for 30 days, so give a changed image or stylesheet a new file name.
 
 ## 5. Check the live site
 
 ```bash
-curl -I https://aquicktax.com/                 # expect 301 -> https://www.aquicktax.com/
-curl -s https://www.aquicktax.com/robots.txt
+curl -I https://aquicktax.com/                          # 301 to https://www.aquicktax.com/
+curl -I https://www.aquicktax.com/                      # 200
 curl -s https://www.aquicktax.com/sitemap.xml
-curl -I https://www.aquicktax.com/static/css/site.css   # expect Cache-Control / Expires headers
-curl -I https://www.aquicktax.com/does-not-exist        # expect 404
+curl -I https://www.aquicktax.com/static/css/site.css   # 200 with Cache-Control
 ```
 
-## 6. Tell Google (one-time)
+Then submit the contact form once and confirm that the message is saved and the email arrives.
 
-1. **Google Search Console** (https://search.google.com/search-console): add the domain `aquicktax.com`, verify it with a DNS record at Hostinger, then go to *Sitemaps* and submit `https://www.aquicktax.com/sitemap.xml`.
-2. **Google Business Profile** (https://business.google.com): create or claim "A-QuickTax LLC". Use exactly the same name, address and phone as the website footer.
-3. Check the structured data at https://search.google.com/test/rich-results with `https://www.aquicktax.com/`.
+## 6. Roll back
+
+Check out the commit in `commit.txt`, restore the backed-up files, restart gunicorn and reload nginx.
+
+## 7. Tell Google (one-time)
+
+1. In [Search Console](https://search.google.com/search-console), verify the domain and submit `https://www.aquicktax.com/sitemap.xml`.
+2. In [Google Business Profile](https://business.google.com), use the same name, address and phone as the website footer.
