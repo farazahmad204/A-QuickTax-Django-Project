@@ -102,12 +102,25 @@ WSGI_APPLICATION = 'M_Tax.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# PostgreSQL when DB_NAME is set in .env (production), otherwise a local SQLite file.
+if os.getenv('DB_NAME'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv('DB_NAME'),
+            'USER': os.getenv('DB_USER'),
+            'PASSWORD': os.getenv('DB_PASSWORD'),
+            'HOST': os.getenv('DB_HOST', 'localhost'),
+            'PORT': os.getenv('DB_PORT', '5432'),
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation
@@ -149,7 +162,8 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS= [BASE_DIR/ 'static']
 
 # Where `manage.py collectstatic` gathers files for nginx to serve in production.
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+# Set DJANGO_STATIC_ROOT in the server's .env to the folder nginx serves /static/ from.
+STATIC_ROOT = os.getenv('DJANGO_STATIC_ROOT', BASE_DIR / 'staticfiles')
 
 
 
