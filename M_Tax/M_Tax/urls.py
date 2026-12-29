@@ -24,7 +24,7 @@ from django.views.decorators.cache import cache_page
 
 from mdottax.sitemaps import StaticPageSitemap
 from mdottax.views import robots_txt
-from mdottax.chatbot import chat_api
+from mdottax.chatbot import callback_api
 
 
 
@@ -33,7 +33,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('robots.txt', robots_txt, name='robots_txt'),
-    path('api/chat', chat_api, name='chat_api'),
+    path('api/callback', callback_api, name='callback_api'),
     path('sitemap.xml', cache_page(86400)(sitemap), {'sitemaps': {'pages': StaticPageSitemap}},
          name='django.contrib.sitemaps.views.sitemap'),
     

@@ -50,6 +50,7 @@
     ['2027-09-15T23:59:59-04:00', 'Q3 estimated tax and extended business returns', 'Forms 1040-ES, 1120-S and 1065 on extension'],
     ['2027-10-15T23:59:59-04:00', 'Extended individual tax returns', 'Form 1040 on extension']
   ];
+  window.AQ_DEADLINES = DEADLINES; // the FAQ chat (chat.js) answers deadline questions from this list
 
   var box = document.getElementById('tax-deadline');
   if (!box) return;

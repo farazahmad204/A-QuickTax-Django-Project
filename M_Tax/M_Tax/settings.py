@@ -199,15 +199,11 @@ EMAIL_USE_SSL = False
 # Fail fast instead of hanging the request if the mail server is slow.
 EMAIL_TIMEOUT = 15
 
-# Website chat assistant (Claude API). It only appears when ANTHROPIC_API_KEY is set in .env.
-CHATBOT_ENABLED = bool(os.getenv('ANTHROPIC_API_KEY'))
-CHATBOT_MODEL = os.getenv('CHATBOT_MODEL', 'claude-opus-5-5')
-CHATBOT_EFFORT = os.getenv('CHATBOT_EFFORT', 'low')
-CHATBOT_MESSAGES_PER_10_MIN = int(os.getenv('CHATBOT_MESSAGES_PER_10_MIN', '30'))  # per visitor
-CHATBOT_LEADS_PER_HOUR = int(os.getenv('CHATBOT_LEADS_PER_HOUR', '3'))  # per visitor
-CHATBOT_DAILY_LIMIT = int(os.getenv('CHATBOT_DAILY_LIMIT', '1500'))  # all visitors, caps API spend
+# Website FAQ chat: limits on call-back requests sent from it.
+CALLBACKS_PER_HOUR = int(os.getenv('CALLBACKS_PER_HOUR', '3'))  # per visitor
+CALLBACKS_PER_DAY = int(os.getenv('CALLBACKS_PER_DAY', '100'))  # all visitors
 
-# 'chat' holds the chat rate-limit counters in files so every gunicorn worker shares them.
+# 'chat' holds the call-back rate-limit counters in files so every gunicorn worker shares them.
 import tempfile
 CACHES = {
     'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'},
