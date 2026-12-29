@@ -37,7 +37,7 @@
     media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"></noscript>
 
-  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261229b">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261229d">
   <!-- Mark that JavaScript runs, so scroll animations can start hidden. If site.js
        somehow fails to load, show everything after a few seconds anyway. -->
   <script>
@@ -189,20 +189,19 @@
 
   <button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
 
-  {% if CHATBOT_ENABLED %}
-  <!-- AI chat assistant (static/js/chat.js talks to /api/chat) -->
-  <div class="aq-chat" data-endpoint="{% url 'chat_api' %}" data-csrf="{{ csrf_token }}">
+  <!-- FAQ chat: answers come from static/js/chat.js; call-back requests go to /api/callback -->
+  <div class="aq-chat" data-endpoint="{% url 'callback_api' %}" data-csrf="{{ csrf_token }}">
     <button type="button" class="aq-chat-launcher" aria-expanded="false" aria-controls="aq-chat-panel">
       <i class="fas fa-comments" aria-hidden="true"></i>
-      <span class="aq-chat-launcher-label">Ask our tax assistant</span>
-      <span class="visually-hidden">Open chat with the A-QuickTax assistant</span>
+      <span class="aq-chat-launcher-label">Questions? Chat with us</span>
+      <span class="visually-hidden">Open the A-QuickTax help chat</span>
     </button>
     <section id="aq-chat-panel" class="aq-chat-panel" role="dialog" aria-label="A-QuickTax assistant" hidden>
       <header class="aq-chat-head">
         <span class="aq-chat-avatar" aria-hidden="true"><i class="fas fa-calculator"></i></span>
         <div>
           <p class="aq-chat-title">A-QuickTax Assistant</p>
-          <p class="aq-chat-status"><span class="aq-dot"></span> AI assistant &middot; replies in seconds</p>
+          <p class="aq-chat-status"><span class="aq-dot"></span> Instant answers &middot; team call-backs</p>
         </div>
         <button type="button" class="aq-chat-close" aria-label="Close chat">&times;</button>
       </header>
@@ -210,16 +209,15 @@
       <div class="aq-chat-chips"></div>
       <form class="aq-chat-form">
         <label class="visually-hidden" for="aq-chat-input">Your message</label>
-        <textarea id="aq-chat-input" rows="1" maxlength="1500" placeholder="Ask about taxes, bookkeeping, deadlines..." required></textarea>
+        <textarea id="aq-chat-input" rows="1" maxlength="300" placeholder="Type a question, e.g. bookkeeping or deadlines" required></textarea>
         <button type="submit" aria-label="Send"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
       </form>
-      <p class="aq-chat-note">AI answers can be wrong; this isn't tax advice. Please don't share SSNs, bank details or documents here.</p>
+      <p class="aq-chat-note">General information only, not tax advice. Please don't share SSNs, bank details or documents here.</p>
     </section>
   </div>
-  <script defer src="{% static 'js/chat.js' %}?v=20261229c"></script>
-  {% endif %}
+  <script defer src="{% static 'js/chat.js' %}?v=20261229d"></script>
 
-  <script defer src="{% static 'js/site.js' %}?v=20261229"></script>
+  <script defer src="{% static 'js/site.js' %}?v=20261229d"></script>
 
   <!-- Bootstrap Bundle with Popper -->
   <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"

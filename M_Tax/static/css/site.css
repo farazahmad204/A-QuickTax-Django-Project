@@ -345,6 +345,32 @@ html { scroll-behavior: smooth; }
   padding: .3rem .75rem; font-size: .82rem; transition: background-color .2s ease, color .2s ease;
 }
 .aq-chat-chips button:hover, .aq-chat-chips button:focus-visible { background: var(--aq-green); color: #fff; }
+.aq-chat-chips { max-height: 40%; overflow-y: auto; }
+.aq-chat-chips .aq-chip-primary { background: var(--aq-gold); border-color: var(--aq-gold); color: var(--aq-green); font-weight: 600; }
+.aq-chat-chips .aq-chip-primary:hover, .aq-chat-chips .aq-chip-primary:focus-visible { background: #ffc61a; color: var(--aq-green); }
+.aq-msg-user { white-space: pre-wrap; }
+
+/* Call-back form inside the chat */
+.aq-callback { width: 100%; max-width: 100%; display: grid; gap: .5rem; border-left: 4px solid var(--aq-gold); }
+.aq-callback label { display: grid; gap: .15rem; font-size: .8rem; font-weight: 600; color: var(--aq-green); margin: 0; }
+.aq-callback label span { font-weight: 400; color: #6b7a68; }
+.aq-callback input, .aq-callback select, .aq-callback textarea {
+  font: inherit; font-weight: 400; font-size: .9rem; color: #1d2a1b; width: 100%;
+  border: 1px solid #cfdacb; border-radius: .5rem; padding: .4rem .55rem; background: #fff;
+}
+.aq-callback textarea { resize: vertical; }
+.aq-callback input:focus, .aq-callback select:focus, .aq-callback textarea:focus { outline: 2px solid var(--aq-green-2); outline-offset: 0; border-color: transparent; }
+.aq-callback .aq-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.aq-callback-error { margin: 0; font-size: .8rem; color: #8a1c0c; }
+.aq-callback-error:empty { display: none; }
+.aq-callback-actions { display: flex; align-items: center; gap: .75rem; }
+.aq-callback-actions button[type=submit] {
+  border: 0; border-radius: 999px; padding: .45rem 1.1rem; font-weight: 700;
+  background: var(--aq-green); color: #fff; transition: background-color .2s ease;
+}
+.aq-callback-actions button[type=submit]:hover:not(:disabled) { background: var(--aq-green-2); }
+.aq-callback-actions button[type=submit]:disabled { opacity: .6; }
+.aq-link { border: 0; background: none; padding: 0; color: #5b6b58; text-decoration: underline; font-size: .85rem; }
 
 .aq-chat-form { display: flex; align-items: flex-end; gap: .5rem; padding: .7rem .8rem; border-top: 1px solid #e3e9e1; background: #fff; }
 .aq-chat-form textarea {
