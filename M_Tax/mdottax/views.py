@@ -115,6 +115,7 @@ def robots_txt(request):
         'User-agent: *',
         'Disallow: /admin/',
         'Disallow: /error',
+        'Disallow: /api/',
         '',
         f'Sitemap: {settings.SITE_URL}/sitemap.xml',
     ]

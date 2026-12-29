@@ -6,4 +6,5 @@ def seo(request):
     return {
         'SITE_URL': settings.SITE_URL,
         'canonical_url': settings.SITE_URL + request.path,
+        'CHATBOT_ENABLED': settings.CHATBOT_ENABLED,
     }
