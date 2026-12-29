@@ -14,10 +14,9 @@
       display: none;
     }
 
-    /* Remove any gap created by the carousel when images are hidden */
+    /* The carousel images are hidden here, so hide the whole (otherwise empty) carousel block */
     .hero-section {
-      padding-top: 0;
-      /* Remove any extra padding if there was any before */
+      display: none;
     }
   }
 
@@ -36,6 +35,25 @@
   <p class="lead mb-0">A-QuickTax LLC helps individuals, small businesses and CPA firms stay accurate, compliant and stress-free.</p>
 </div>
 
+<!-- Next IRS deadline (filled in and shown by static/js/site.js) -->
+<section id="tax-deadline" class="container mb-4 reveal" aria-labelledby="deadline-title" hidden>
+  <div class="deadline-card">
+    <div>
+      <p class="deadline-kicker mb-1"><i class="far fa-calendar-alt" aria-hidden="true"></i> Next IRS deadline</p>
+      <h2 id="deadline-title" class="deadline-title mb-1" data-deadline-title>Upcoming tax deadline</h2>
+      <p class="deadline-meta mb-0"><time data-deadline-date></time> &middot; <span data-deadline-forms></span></p>
+    </div>
+    <div class="countdown" role="timer" aria-label="Time left until the deadline">
+      <div><span class="num" data-unit="d">0</span><span class="unit">Days</span></div>
+      <div><span class="num" data-unit="h">00</span><span class="unit">Hours</span></div>
+      <div><span class="num" data-unit="m">00</span><span class="unit">Min</span></div>
+      <div><span class="num" data-unit="s">00</span><span class="unit">Sec</span></div>
+    </div>
+    <a class="btn btn-gold" href="{% url 'contact_us' %}">File on time with us <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <p class="deadline-note">Dates are for calendar-year filers. The IRS can move deadlines for weekends, holidays or disaster relief; see <a href="https://www.irs.gov/filing" target="_blank" rel="noopener">IRS.gov</a>.</p>
+</section>
+
 <!-- Hero Section -->
 <section class="hero-section ">
   <div class="container-fluid ">
@@ -43,7 +61,7 @@
       <div class="col-lg-12">
         <div class="container my-5">
           <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel"
-            data-bs-interval="2000">
+            data-bs-interval="5000">
             <div class="carousel-indicators">
               <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
                 aria-current="true" aria-label="Slide 1"></button>
@@ -146,11 +164,11 @@
 <!-- Services Section -->
 <section id="services" class="py-5">
   <div class="container">
-    <h2 class="text-center mb-4">Our Services</h2>
+    <h2 class="text-center mb-4 section-title reveal">Our Services</h2>
     <div class="row ">
       <!-- Service 1 -->
-      <div class="col-md-4 mb-4 ">
-        <div class="card">
+      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.00s">
+        <div class="card service-card h-100">
           <img src="{% static 'images/bookeeping_service_img.webp' %}" class="card-img-top" alt="Bookkeeping services for small businesses" width="960" height="640" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
           border-top-right-radius: calc(1.25rem - 1px);
           border-bottom-left-radius: calc(1.25rem - 1px);
@@ -162,14 +180,14 @@
             <h3 class="card-title fw-bold fs-4">Bookkeeping</h3>
             <p class="card-text">Efficient bookkeeping services ensure accurate financial records and informed business
               decisions.</p>
-            <a href="{% url 'bookeeping_service' %}" class="btn text-white" style="background-color: #0e4101;">Learn More</a>
+            <a href="{% url 'bookeeping_service' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
       
       <!-- Service 2 -->
-      <div class="col-md-4 mb-4">
-        <div class="card">
+      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.12s">
+        <div class="card service-card h-100">
           <img src="{% static 'images/corporate_tax_new_img.webp' %}" class="card-img-top" alt="Business tax preparation for LLCs and corporations" width="592" height="333" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
           border-top-right-radius: calc(1.25rem - 1px);
           border-bottom-left-radius: calc(1.25rem - 1px);
@@ -180,14 +198,14 @@
           <div class="card-body">
             <h3 class="card-title fw-bold fs-4">Business Tax</h3>
             <p class="card-text"> Expert tax consulting and compliance solutions tailored for your business needs.</p>
-            <a href="{% url 'business_tax_service' %}" class="btn text-white" style="background-color: #0e4101;">Learn More</a>
+            <a href="{% url 'business_tax_service' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
 
       <!-- Service 3 -->
-      <div class="col-md-4 mb-4">
-        <div class="card">
+      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.24s">
+        <div class="card service-card h-100">
           <img src="{% static 'images/income_tax_service_img.webp' %}" class="card-img-top" alt="Individual income tax preparation" width="1400" height="847" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
           border-top-right-radius: calc(1.25rem - 1px);
           border-bottom-left-radius: calc(1.25rem - 1px);
@@ -199,14 +217,14 @@
             <h3 class="card-title fw-bold fs-4">Individual Tax</h3>
             <p class="card-text"> Expert income tax services provide tailored solutions for maximizing refunds and
               minimizing liabilities.</p>
-            <a href="{% url 'income_tax_service' %}" class="btn text-white" style="background-color: #0e4101;">Learn More</a>
+            <a href="{% url 'income_tax_service' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
 
 
-         <div class="col-md-4 mb-4">
-        <div class="card">
+         <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.00s">
+        <div class="card service-card h-100">
           <img src="{% static 'images/business_formation_and_itin_img.webp' %}" class="card-img-top"
             alt="Accounting and tax outsourcing for CPA firms" width="816" height="965" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
             border-top-right-radius: calc(1.25rem - 1px);
@@ -218,14 +236,14 @@
           <div class="card-body">
             <h3 class="card-title fw-bold fs-4">Accounting & Taxation CPA and TAX Firms</h3>
             <p class="card-text">We provide CPA and tax firms with reliable tax preparation and bookkeeping services at very reasonable prices.</p>
-            <a href="{% url 'accounting_taxation_outsourcing' %}" class="btn text-white" style="background-color: #0e4101;">Learn More</a>
+            <a href="{% url 'accounting_taxation_outsourcing' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
 
       <!-- Service 5 -->
-      <div class="col-md-4 mb-4">
-        <div class="card">
+      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.12s">
+        <div class="card service-card h-100">
           <img src="{% static 'images/sales_and_use_tax_service.webp' %}" class="card-img-top" alt="Sales and use tax compliance services" width="696" height="650" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
           border-top-right-radius: calc(1.25rem - 1px);
           border-bottom-left-radius: calc(1.25rem - 1px);
@@ -237,7 +255,7 @@
             <h3 class="card-title fw-bold fs-4">Sales and Use Tax Services</h3>
             <p class="card-text"> Expert Sales tax services provide personalized solutions from taxability analysis to
               sales tax compliance</p>
-            <a href="{% url 'sales_and_use_tax_Service' %}" class="btn text-white" style="background-color: #0e4101;">Learn More</a>
+            <a href="{% url 'sales_and_use_tax_Service' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
@@ -281,7 +299,7 @@
   <div class="container">
     <div class="row">
       <div class="col-lg-12">
-        <div class="collaboration-container" style="background-color: #d8d8d8;">
+        <div class="collaboration-container reveal" style="background-color: #d8d8d8;">
           <h2>A-QUICKTAX LLC Florida</h2>
            <p>
     <strong>A-QUICKTAX LLC</strong> is a registered 

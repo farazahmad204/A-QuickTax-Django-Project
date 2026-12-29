@@ -132,3 +132,155 @@
                 font-weight: inherit;
               }
             
+
+/* ==========================================================================
+   Motion and interactivity (scroll reveal, cards, deadline countdown,
+   WhatsApp and back-to-top buttons). Respects "reduce motion".
+   ========================================================================== */
+:root {
+  --aq-green: #0e4101;
+  --aq-green-2: #1d6b0a;
+  --aq-gold: #f2b705;
+  --aq-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+/* Reveal on scroll (only hidden when JavaScript is running) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s var(--aq-ease), transform .7s var(--aq-ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Section headings get an underline that draws in */
+.section-title { position: relative; padding-bottom: .6rem; color: var(--aq-green); font-weight: 700; }
+.section-title::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; height: 3px; width: 0;
+  background: var(--aq-gold); border-radius: 3px; transform: translateX(-50%);
+  transition: width .8s var(--aq-ease) .2s;
+}
+.section-title.is-visible::after, html:not(.js) .section-title::after { width: 72px; }
+
+/* Navbar compacts once you scroll */
+.navbar.fixed-top { transition: box-shadow .3s ease, padding .3s ease; }
+.navbar.fixed-top .navbar-brand > img { transition: width .3s ease, height .3s ease; }
+.navbar.fixed-top.is-scrolled { box-shadow: 0 6px 22px rgba(0, 0, 0, .28); padding-top: .2rem; padding-bottom: .2rem; }
+.navbar.fixed-top.is-scrolled .navbar-brand > img { width: 72px; height: auto; }
+.navbar-nav .nav-link { position: relative; }
+@media (min-width: 992px) {
+  .navbar-nav .nav-link::after {
+    content: ""; position: absolute; left: .5rem; right: .5rem; bottom: .25rem; height: 2px;
+    background: var(--aq-gold); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .navbar-nav .nav-link:hover::after, .navbar-nav .nav-link:focus-visible::after { transform: scaleX(1); }
+}
+
+/* Carousel captions: the "slideInDown" classes now actually animate */
+@keyframes aq-slide-down { from { opacity: 0; transform: translateY(-28px); } to { opacity: 1; transform: none; } }
+@keyframes aq-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.carousel-item.active .slideInDown { animation: aq-slide-down .8s var(--aq-ease) both; }
+.carousel-item.active .carousel-caption p { animation: aq-fade-up .8s var(--aq-ease) .25s both; }
+.carousel-caption { border-radius: 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+
+/* Service cards: lift, image zoom, sliding arrow */
+.service-card {
+  border: 0; border-radius: 1.25rem; overflow: hidden;
+  box-shadow: 0 4px 16px rgba(14, 65, 1, .08);
+  transition: transform .35s var(--aq-ease), box-shadow .35s var(--aq-ease);
+}
+.service-card .card-img-top { transition: transform .6s var(--aq-ease); }
+.service-card:hover, .service-card:focus-within { transform: translateY(-8px); box-shadow: 0 18px 38px rgba(14, 65, 1, .2); }
+.service-card:hover .card-img-top { transform: scale(1.06); }
+.service-card .card-body { display: flex; flex-direction: column; }
+.service-card .card-body .btn { margin-top: auto; align-self: flex-start; }
+.btn-aq { background-color: var(--aq-green); color: #fff; transition: background-color .25s ease, box-shadow .25s ease; }
+.btn-aq:hover, .btn-aq:focus-visible { background-color: var(--aq-green-2); color: #fff; box-shadow: 0 6px 16px rgba(14, 65, 1, .3); }
+.btn .arrow { display: inline-block; transition: transform .25s ease; }
+.btn:hover .arrow, .btn:focus-visible .arrow { transform: translateX(5px); }
+
+/* About box */
+.collaboration-container { transition: transform .35s var(--aq-ease), box-shadow .35s var(--aq-ease); }
+.collaboration-container:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0, 0, 0, .14); }
+
+/* Next IRS deadline countdown */
+.deadline-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
+  padding: 1.4rem 1.6rem; border-radius: 1.1rem; color: #fff;
+  background: linear-gradient(135deg, var(--aq-green) 0%, var(--aq-green-2) 100%);
+  box-shadow: 0 14px 34px rgba(14, 65, 1, .28);
+}
+.deadline-card::before { /* slow shimmer across the card */
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .12), transparent);
+  animation: aq-shimmer 6s ease-in-out infinite;
+}
+@keyframes aq-shimmer { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+.deadline-kicker { color: var(--aq-gold); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.deadline-title { font-size: 1.3rem; font-weight: 700; color: #fff; }
+.deadline-meta { color: rgba(255, 255, 255, .85); font-size: .95rem; }
+.countdown { display: flex; gap: .55rem; }
+.countdown > div {
+  min-width: 68px; padding: .55rem .4rem; text-align: center; border-radius: .7rem;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .18);
+}
+.countdown .num { display: block; font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.countdown .unit { display: block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.countdown .num.tick { animation: aq-tick .45s var(--aq-ease); }
+@keyframes aq-tick { from { opacity: .25; transform: translateY(-35%); } to { opacity: 1; transform: none; } }
+.btn-gold { background: var(--aq-gold); color: var(--aq-green); font-weight: 700; border: 0; padding: .7rem 1.3rem; transition: transform .2s ease, box-shadow .2s ease; }
+.btn-gold:hover, .btn-gold:focus-visible { background: #ffc61a; color: var(--aq-green); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .25); }
+.deadline-note { font-size: .8rem; color: #5c6b5a; margin: .6rem .25rem 0; }
+@media (max-width: 575px) {
+  .deadline-card { padding: 1.2rem; }
+  .countdown { width: 100%; justify-content: space-between; }
+  .countdown > div { flex: 1; min-width: 0; }
+  .countdown .num { font-size: 1.45rem; }
+}
+
+/* Floating WhatsApp button with a soft pulse */
+.wa-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1040;
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: #25d366; color: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+  transition: transform .2s ease;
+}
+.wa-float i { font-size: 32px; line-height: 1; }
+.wa-float::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1;
+  animation: aq-pulse 2.4s ease-out infinite;
+}
+@keyframes aq-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.75); opacity: 0; } }
+.wa-float:hover, .wa-float:focus-visible { transform: scale(1.08); color: #fff; }
+.wa-float .wa-label {
+  position: absolute; right: 70px; white-space: nowrap; padding: .4rem .8rem; border-radius: 999px;
+  background: #fff; color: var(--aq-green); font-size: .9rem; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .15); opacity: 0; transform: translateX(8px);
+  transition: opacity .25s ease, transform .25s ease; pointer-events: none;
+}
+.wa-float:hover .wa-label, .wa-float:focus-visible .wa-label { opacity: 1; transform: none; }
+
+/* Back to top */
+.to-top {
+  position: fixed; right: 27px; bottom: 92px; z-index: 1040;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--aq-green); color: #fff; font-size: 1.2rem; line-height: 1;
+  outline: 2px solid rgba(255, 255, 255, .9); outline-offset: -2px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .22);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s, background-color .2s ease;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover, .to-top:focus-visible { background: var(--aq-green-2); }
+@media (max-width: 991px) { .to-top { width: 44px; margin: 0; } } /* keep it round: mobile rule makes .btn full width */
+
+/* Anyone who asked their device for less motion gets none of the above */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .deadline-card::before, .wa-float::before { display: none; }
+}

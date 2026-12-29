@@ -37,7 +37,13 @@
     media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"></noscript>
 
-  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261229">
+  <!-- Mark that JavaScript runs, so scroll animations can start hidden. If site.js
+       somehow fails to load, show everything after a few seconds anyway. -->
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.aqMotion) document.documentElement.classList.remove('js'); }, 4000);
+  </script>
 
   <!-- Structured data: tells Google this is a local accounting business -->
   <script type="application/ld+json">
@@ -180,6 +186,14 @@
       <p class="text-center">&copy; {% now "Y" %} A-QuickTax LLC Florida. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp and back-to-top buttons -->
+  <a class="wa-float" href="https://wa.me/16235266769" target="_blank" rel="noopener" aria-label="Chat with A-QuickTax on WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i><span class="wa-label">Chat on WhatsApp</span>
+  </a>
+  <button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
+
+  <script defer src="{% static 'js/site.js' %}?v=20261229"></script>
 
   <!-- Bootstrap Bundle with Popper -->
   <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
