@@ -1,120 +1,67 @@
 {% extends './base.html' %}
-
 {% load static %}
-
-{% block meta %}
-  <meta name="description" content="A-QuickTax offers expert Income Tax Services for U.S. expats, U.S. citizens, and Green Card holders. We help you navigate tax filings and maximize deductions." />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Income Tax Services",
-    "provider": {
-      "@type": "Organization",
-      "name": "A-QuickTax",
-      "url": "https://www.aquicktax.com/income_tax_service",
-      "logo": "https://www.aquicktax.com/static/images/logo.png",
-      "sameAs": [
-        "https://www.facebook.com/aquicktax",
-        "https://www.twitter.com/aquicktax"
-      ]
-    },
-    "description": "Income Tax services for U.S. expats, citizens, and Green Card holders, ensuring efficient filing and maximization of tax savings."
-  }
-  </script>
-{% endblock %}
 
 {% block content %}
 
-  <!-- Services Section -->
-  <section class="services-section">
-    <div class="container">
-      <div class="row">
-        <div class="col my-5">
-          <h1 class="fs-1 fw-bold animated slideInDown">Income Tax Services</h1>
-        </div>
-      </div>
+<section class="container svc-hero">
+  <div class="svc-hero-text">
+    <p class="svc-kicker">Tax Preparation</p>
+    <h1>Individual Income Tax Services</h1>
+    <p class="svc-tagline">Individual and family returns, at home or abroad</p>
+    <p>We prepare accurate, compliant federal and state tax returns for individuals and families. Our team stays current on every tax law change so you never leave money on the table.</p>
+    <div class="svc-actions">
+      <a class="btn btn-aq" href="{% url 'contact_us' %}">Get started <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <span class="svc-badge"><i class="far fa-clock" aria-hidden="true"></i> Typical turnaround: 1-5 days</span>
     </div>
-    <div class="container my-5">
-      <div class="row">
-        <div class="col-lg-6">
-          <p>Managing <strong>income taxes</strong> as a U.S. expat, citizen, or Green Card holder can be complex, but at <strong class="textimg text-white" style="font-size: 1.5em;">A-QuickTax</strong>, we specialize in simplifying the process for you. Whether you're living abroad or within the U.S., we offer expert services to help you stay compliant and reduce your tax burden.</p>
-          
-          <p>As a U.S. citizen or Green Card holder, you're required to file an annual tax return, reporting your worldwide income if you meet the filing thresholds. But don’t worry, our team ensures that you take full advantage of tax savings like the <strong>Foreign Earned Income Exclusion</strong> and <strong>Foreign Tax Credit</strong>, which can reduce or eliminate your tax liability.</p>
+  </div>
+  <img class="svc-img" src="{% static 'images/old_income_tax_service_img.webp' %}" alt="Individual income tax return preparation" width="1024" height="1024" fetchpriority="high">
+</section>
 
-          <p>If you have income from U.S. sources or were engaged in a business in the U.S., you may also have filing requirements, even if you didn't generate taxable income. Our team is well-equipped to guide you through the most efficient tax strategy.</p>
+<section class="container my-5 reveal" aria-labelledby="included-title">
+  <div class="svc-box">
+    <h2 id="included-title">What's Included</h2>
+    <ul class="svc-list">
+      <li>Individual (Form 1040) and family returns</li>
+      <li>Resident and non-resident returns (Form 1040-NR)</li>
+      <li>Multi-state and international filings</li>
+      <li>Prior-year amended returns</li>
+    </ul>
+  </div>
+  <p class="svc-note">Own a business? See <a href="{% url 'business_tax_service' %}">business tax services</a>.</p>
+</section>
 
-          <p>Contact us today to learn more about how our <strong>Income Tax Services</strong> can help reduce your tax burden and streamline your filing process.</p>
-
-          <div class="container border">
-            <div class="row">
-              <div class="col-lg-12">
-                <h2>Our <strong>Income Tax Preparation</strong> Services</h2>
-
-                <table class="pricing-table">
-                  <thead>
-                    <tr>
-                      <th>Service</th>
-                      <th>Turnaround Time</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="highlight"><strong>Individual Tax</strong> – Resident and Non-Resident Filings</td>
-                      <td>1-5 Days</td>
-                    </tr>
-                    <!-- Add more rows for additional services if needed -->
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="row my-5">
-              <h2>Forms Prepared With Your Tax Return</h2>
-              <div class="col-lg-12">
-                <ul>
-                  <li><i class="fas fa-file-alt"></i> <strong>Individual Federal Forms 1040</strong> and 1040NR (A, EZ, or X, as needed)</li>
-                  <li><i class="fas fa-file-signature"></i> Schedule A – Itemized Deductions</li>
-                  <li><i class="fas fa-file-invoice-dollar"></i> Schedule B – Interest/Dividends</li>
-                  <li><i class="fas fa-briefcase"></i> Schedule C – Profit/Loss from Small Business</li>
-                  <li><i class="fas fa-chart-line"></i> Schedule D – Capital Gains/Losses</li>
-                  <li><i class="fas fa-home"></i> Schedule E – Rental Property/K-1’s</li>
-                  <li><i class="fas fa-money-bill-alt"></i> Schedule EIC – Earned Income Credit</li>
-                  <li><i class="fas fa-seedling"></i> Schedule F – Farm Income/Loss</li>
-                  <li><i class="fas fa-users"></i> Schedule H – Household Employee</li>
-                  <li><i class="fas fa-user-tie"></i> Schedule SE – Self-Employment Tax</li>
-                  <li><i class="fas fa-file-export"></i> IRS Form 1116 – <strong>Foreign Tax Credit</strong></li>
-                  <li><i class="fas fa-globe-americas"></i> IRS Form 2555 – <strong>Foreign Income Exclusion</strong></li>
-                  <li><i class="fas fa-file-alt"></i> All other related forms from #1099-9465</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="col-lg-6">
-          <img src="{% static 'images/income_tax_service_img.webp' %}" class="d-block w-100 h-50 blurred-bg" alt="Individual income tax return preparation" width="1400" height="847" loading="lazy">
-          <img src="{% static 'images/_income_tax_service_img.webp' %}" class="d-block w-100 h-50 blurred-bg" alt="Tax filing assistance for U.S. citizens and expats" width="720" height="771" loading="lazy">
-        </div>
-      </div>
+<section class="container my-5 reveal" aria-labelledby="expat-title">
+  <div class="svc-hero svc-split">
+    <div class="svc-hero-text">
+      <h2 id="expat-title">U.S. Expats and Green Card Holders</h2>
+      <p>As a U.S. citizen or Green Card holder, you're required to file an annual tax return reporting your worldwide income if you meet the filing thresholds, even if you live abroad.</p>
+      <p>We make sure you take full advantage of the <strong>Foreign Earned Income Exclusion</strong> and the <strong>Foreign Tax Credit</strong>, which can reduce or eliminate your U.S. tax liability.</p>
+      <p>If you have income from U.S. sources or were engaged in a business in the U.S., you may also have filing requirements, even without taxable income.</p>
     </div>
-   
-    <div class="container text-bg-secondary p-3">
-      <div class="row">
-        <div class="col-12">
-          <p class="highlight text-center">
-            <strong>Get Started Today:</strong> Ready to take the stress out of managing your taxes?
-            <a class="btn btn-dark" href="mailto:admin@aquicktax.com?subject=Inquiry%20about%20services&body=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20services.">Contact us via email</a>
-            or Call us 
-            <a class="btn btn-dark" href="tel:+16235266769">+1 (623) 526-6769</a> 
-            or send a Query, our team will contact you!
-            <a class="btn btn-dark" href="{% url 'contact_us' %}">Contact us</a> 
-            today to schedule a consultation and learn more.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <img class="svc-img" src="{% static 'images/_income_tax_service_img.webp' %}" alt="Tax filing assistance for U.S. citizens and expats" width="720" height="771" loading="lazy">
+  </div>
+</section>
+
+<section class="container my-5" aria-labelledby="forms-title">
+  <h2 id="forms-title" class="text-center mb-4 section-title reveal">Forms Prepared With Your Tax Return</h2>
+  <ul class="svc-forms reveal">
+    <li><strong>Form 1040 / 1040-NR</strong> Individual federal return</li>
+    <li><strong>Schedule A</strong> Itemized deductions</li>
+    <li><strong>Schedule B</strong> Interest and dividends</li>
+    <li><strong>Schedule C</strong> Small business profit or loss</li>
+    <li><strong>Schedule D</strong> Capital gains and losses</li>
+    <li><strong>Schedule E</strong> Rental property and K-1s</li>
+    <li><strong>Schedule EIC</strong> Earned income credit</li>
+    <li><strong>Schedule F</strong> Farm income or loss</li>
+    <li><strong>Schedule H</strong> Household employees</li>
+    <li><strong>Schedule SE</strong> Self-employment tax</li>
+    <li><strong>Form 1116</strong> Foreign Tax Credit</li>
+    <li><strong>Form 2555</strong> Foreign Earned Income Exclusion</li>
+  </ul>
+  <p class="svc-note">Plus any other related forms your return needs.</p>
+</section>
+
+{% include './_service_cta.html' with cta_title="Ready to take the stress out of your taxes?" cta_text="Send us a message or call, and we'll schedule a consultation." %}
 
 {% include './_related_services.html' %}
 

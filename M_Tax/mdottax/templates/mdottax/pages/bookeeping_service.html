@@ -3,83 +3,45 @@
 
 {% block content %}
 
-<!-- Services Section -->
-<section class="services-section">
-  <div class="container">
-    <div class="row">
-      <div class="col my-5">
-        <h1 class="fs-1 fw-bold animated slideInDown">Professional Bookkeeping Services</h1>
-      </div>
+<section class="container svc-hero">
+  <div class="svc-hero-text">
+    <p class="svc-kicker">Bookkeeping</p>
+    <h1>Professional Bookkeeping Services</h1>
+    <p class="svc-tagline">Accurate Records. Clear Financials.</p>
+    <p>Sound financial decisions start with clean books. We handle your day-to-day transaction recording, bank reconciliations, accounts payable and receivable, and produce monthly financial statements that give you a real-time picture of your business.</p>
+    <div class="svc-actions">
+      <a class="btn btn-aq" href="{% url 'contact_us' %}">Get started <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <span class="svc-badge"><i class="far fa-clock" aria-hidden="true"></i> Typical turnaround: 1-5 days</span>
     </div>
   </div>
-  
-  <div class="container my-5">
-    <div class="row">
-      <div class="col-lg-6">
-        <p>Whether you’re a start-up, a growing small business, or an established company,   at <strong class="textimg text-white" style="font-size: 1.5em;">A-QuickTax</strong> offers expert <strong>bookkeeping services</strong> designed to streamline your financial operations and ensure accurate, timely financial records. Our team of experienced <strong>bookkeepers</strong> and <strong>accounting professionals</strong> specialize in delivering high-quality services tailored to your business needs, helping you manage finances efficiently while staying compliant with industry standards, including <strong>GAAP compliance</strong>.</p>
-        
-        <p>We use advanced accounting software like QuickBooks, Xero, Peachtree, Sage, ERP, and other tools to optimize your bookkeeping processes. Our goal is to provide cost-effective solutions that reduce overhead, enhance your cash flow management, and maintain financial accuracy and compliance with the latest accounting standards.</p>
+  <img class="svc-img" src="{% static 'images/bookeeping_service_img.webp' %}" alt="Bookkeeper reviewing small business financial records" width="960" height="640" fetchpriority="high">
+</section>
 
-        <p>Discover how our professional <strong>bookkeeping services</strong> can help you grow your business by ensuring your finances are well-managed, your financial statements are accurate, and your cash flow is optimized.</p>
-        
-        <div class="container border">
-          <div class="row">
-            <div class="col-lg-12">
-              <h2>Our Comprehensive <strong>Bookkeeping and Accounting Services</strong></h2>
-        
-              <table class="pricing-table">
-                <thead>
-                  <tr>
-                    <th>Service</th>
-                    <th>Turnaround Time</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="highlight">Financial Statements, Bookkeeping, Reconciliations, Inventory Management, Fixed Asset Register</td>
-                    <td>1-5 Days</td>
-                  </tr>
-                  <!-- Add more rows for additional services if needed -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="row my-5">
-            <div class="col-lg-12">
-              <ul>
-                <li><strong>Bookkeeping Services:</strong> Accurate recording of all financial transactions.</li>
-                <li><strong>Reconciliations:</strong> Bank and credit card reconciliation to ensure your records match your statements.</li>
-                <li><strong>Financial Statement Preparation:</strong> We prepare balance sheets, profit & loss statements, and cash flow reports.</li>
-                <li><strong>Payroll Management:</strong> Managing payroll calculations, tax filings, and compliance.</li>
-                <li><strong>Inventory Management:</strong> We track and manage your inventory for optimal business operations.</li>
-                <li><strong>Fixed Asset Register:</strong> Manage and track your company's assets for depreciation and tax purposes.</li>
-                <li><strong>Financial Reporting:</strong> In-depth analysis of financial data for better decision-making.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>        
-      
-      <div class="col-lg-6">
-        <img src="{% static 'images/bookeeping_service_img.webp' %}" class="d-block w-100 h-50 blurred-bg" alt="Bookkeeper reviewing small business financial records" width="960" height="640" loading="lazy">
-      </div>
-    </div>
-  </div>
-  
-  <div class="container text-bg-secondary p-3">
-    <div class="row">
-      <div class="col-12">
-        <p class="highlight text-center">
-          <strong>Get Started Today:</strong> Take the first step toward streamlined financial management with our expert bookkeeping services.
-          <a class="btn btn-dark" href="mailto:admin@aquicktax.com?subject=Inquiry%20about%20Bookkeeping%20Services&body=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20bookkeeping%20services.">Contact us via email</a> 
-          or <a class="btn btn-dark" href="tel:+16235266769">Call +1 (623) 526-6769</a> 
-          or send us a query, and our team will get back to you promptly. 
-          <a class="btn btn-dark" href="{% url 'contact_us' %}">Contact us</a> today to schedule a consultation and learn more.
-        </p>
-      </div>
-    </div>
+<section class="container my-5 reveal" aria-labelledby="included-title">
+  <div class="svc-box">
+    <h2 id="included-title">What's Included</h2>
+    <ul class="svc-list">
+      <li>Monthly and quarterly bookkeeping</li>
+      <li>Bank and credit card reconciliation</li>
+      <li>Accounts payable &amp; receivable management</li>
+      <li>Financial statement preparation</li>
+      <li>QuickBooks and cloud accounting support</li>
+    </ul>
   </div>
 </section>
+
+<section class="container my-5" aria-labelledby="more-title">
+  <h2 id="more-title" class="text-center mb-4 section-title reveal">More Ways We Can Help</h2>
+  <div class="svc-tiles">
+    <div class="svc-tile reveal"><i class="fas fa-users" aria-hidden="true"></i><h3>Payroll management</h3><p>Payroll calculations, tax filings and compliance.</p></div>
+    <div class="svc-tile reveal" style="--reveal-delay: .08s"><i class="fas fa-boxes" aria-hidden="true"></i><h3>Inventory management</h3><p>Tracking and managing your inventory for smoother operations.</p></div>
+    <div class="svc-tile reveal" style="--reveal-delay: .16s"><i class="fas fa-building" aria-hidden="true"></i><h3>Fixed asset register</h3><p>Your company's assets tracked for depreciation and tax purposes.</p></div>
+    <div class="svc-tile reveal" style="--reveal-delay: .24s"><i class="fas fa-chart-line" aria-hidden="true"></i><h3>Financial reporting</h3><p>In-depth analysis of your financial data for better decisions.</p></div>
+  </div>
+  <p class="svc-note">We follow <strong>GAAP</strong> and work in QuickBooks, Xero, Sage, Peachtree and ERP systems, for start-ups, growing small businesses and established companies.</p>
+</section>
+
+{% include './_service_cta.html' with cta_title="Ready for clean, up-to-date books?" cta_text="Tell us about your business and we'll schedule a consultation." %}
 
 {% include './_related_services.html' %}
 

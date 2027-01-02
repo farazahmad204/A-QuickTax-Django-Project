@@ -22,20 +22,20 @@ PAGES = {
     'bookeeping_service': {
         'template': 'bookeeping_service.html',
         'page_title': 'Bookkeeping Services for Small Businesses | A-QuickTax',
-        'page_description': 'Accurate, GAAP-compliant bookkeeping for start-ups and small businesses: monthly '
-                            'reconciliations, financial statements and payroll support at fair prices.',
+        'page_description': 'Monthly and quarterly bookkeeping, reconciliations, accounts payable and receivable, '
+                            'financial statements and QuickBooks support for small businesses.',
     },
     'business_tax_service': {
         'template': 'business_tax_service.html',
         'page_title': 'Business Tax Preparation for LLCs & Corporations | A-QuickTax',
-        'page_description': 'Business tax planning and preparation for LLCs, S-Corps, C-Corps, partnerships and '
-                            'non-profits. Stay compliant and keep more of what you earn with A-QuickTax.',
+        'page_description': 'Federal and state tax returns for LLCs, S-Corps, C-Corps, partnerships, non-profits and '
+                            'trusts, including multi-state filings and prior-year amended returns.',
     },
     'income_tax_service': {
         'template': 'income_tax_service.html',
         'page_title': 'Individual Income Tax Preparation & Filing | A-QuickTax',
-        'page_description': 'Professional federal and state income tax preparation for U.S. citizens, residents and '
-                            'expats. Maximize your refund and file on time with A-QuickTax.',
+        'page_description': 'Individual (Form 1040) and family tax returns, multi-state and international filings, '
+                            'amended returns, and help for U.S. expats and Green Card holders.',
     },
     'sales_and_use_tax_Service': {
         'template': 'salestax.html',

@@ -1,0 +1,14 @@
+{# Call-to-action band for service pages. Pass: cta_title, cta_text #}
+<section class="container my-5 reveal">
+  <div class="svc-cta">
+    <div>
+      <h2>{{ cta_title }}</h2>
+      <p>{{ cta_text }}</p>
+    </div>
+    <div class="svc-actions">
+      <a class="btn btn-gold" href="{% url 'contact_us' %}">Contact us <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-outline-light" href="tel:+16235266769"><i class="fas fa-phone-alt" aria-hidden="true"></i> +1 (623) 526-6769</a>
+      <a class="btn btn-outline-light" href="mailto:admin@aquicktax.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email us</a>
+    </div>
+  </div>
+</section>
