@@ -33,17 +33,17 @@
     },
     bookkeeping: {
       q: 'Bookkeeping',
-      a: '**Bookkeeping:** recording transactions, bank and credit-card reconciliations, financial statements ' +
-         '(balance sheet, profit and loss, cash flow), payroll, inventory and fixed-asset registers, and reporting. ' +
-         'GAAP compliant, in QuickBooks, Xero, Sage, Peachtree or your ERP.\nMore: ' + SITE + 'bookeeping_service',
+      a: '**Bookkeeping:** monthly and quarterly bookkeeping, bank and credit card reconciliation, accounts payable ' +
+         'and receivable, financial statements, and QuickBooks and cloud accounting support. We also handle payroll, ' +
+         'inventory and fixed-asset registers.\nMore: ' + SITE + 'bookeeping_service',
       next: ['pricing', 'turnaround', 'callback', 'menu'],
       keys: ['bookkeeping', 'bookkeeper', 'books', 'quickbooks', 'xero', 'sage', 'reconcil', 'payroll',
-             'financial statement', 'balance sheet', 'profit and loss', 'p&l', 'ledger', 'inventory', 'accounting']
+             'financial statement', 'balance sheet', 'profit and loss', 'p&l', 'ledger', 'inventory', 'accounting', 'accounts payable', 'accounts receivable']
     },
     business: {
       q: 'Business tax',
-      a: '**Business tax:** tax planning and preparation for sole proprietors and single-member LLCs, partnerships, ' +
-         'C and S corporations, non-profits and trusts, with federal and state filing and IRS compliance.\n' +
+      a: '**Business tax:** federal and state returns for sole proprietors, LLCs, partnerships, S-corps, C-corps, ' +
+         'non-profits and trusts, including multi-state and international filings and prior-year amended returns.\n' +
          'More: ' + SITE + 'business_tax_service',
       next: ['deadlines', 'pricing', 'callback', 'menu'],
       keys: ['business tax', 'business', 'llc', 'corporation', 'corp', 's corp', 'c corp', 'partnership', '1120',
@@ -51,12 +51,12 @@
     },
     individual: {
       q: 'Individual income tax',
-      a: '**Individual income tax:** resident and non-resident returns (Forms 1040 and 1040-NR) with the usual ' +
-         'schedules, plus the Foreign Tax Credit (Form 1116) and Foreign Earned Income Exclusion (Form 2555) for ' +
-         'U.S. expats and Green Card holders.\nMore: ' + SITE + 'income_tax_service',
+      a: '**Individual income tax:** individual (Form 1040) and family returns, non-resident returns (1040-NR), ' +
+         'multi-state and international filings, and prior-year amended returns. We also help U.S. expats and Green ' +
+         'Card holders with the Foreign Tax Credit and Foreign Earned Income Exclusion.\nMore: ' + SITE + 'income_tax_service',
       next: ['deadlines', 'pricing', 'callback', 'menu'],
       keys: ['individual', 'personal', 'income tax', '1040', '1040-nr', 'return', 'refund', 'expat', 'abroad',
-             'green card', 'non-resident', 'nonresident', 'foreign', '2555', '1116', 'w-2', 'w2', 'file my taxes']
+             'green card', 'non-resident', 'nonresident', 'foreign', '2555', '1116', 'w-2', 'w2', 'file my taxes', 'amend', 'family', 'multi-state']
     },
     salestax: {
       q: 'Sales and use tax',

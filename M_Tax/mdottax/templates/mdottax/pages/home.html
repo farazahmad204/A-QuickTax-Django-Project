@@ -82,8 +82,7 @@
                 <img src="{% static 'images/_old_bookeeping_service_img.webp' %}" fetchpriority="high" class="d-none d-lg-block d-md-block w-100 blurred-bg" alt="Bookkeeping services" width="1024" height="1024">
                 <div class="carousel-caption d-none d-md-block text-success" style="background-color: #0e4101;">
                   <h3 class="fs-1 fw-bold animated slideInDown" style="color: #ddf0f6;">Bookkeeping</h3>
-                  <p class="fs-5" style="color: #ddf0f6;">Efficient bookkeeping services ensure accurate financial
-                    records and informed business decisions.
+                  <p class="fs-5" style="color: #ddf0f6;">Accurate records. Clear financials. Clean books that give you a real-time picture of your business.
                     <a href="{% url 'bookeeping_service' %}" class="btn btn-light me-2">Learn More</a>
                   </p>
                 </div>
@@ -93,8 +92,7 @@
                 <img src="{% static 'images/business_tax_service_img.webp' %}" loading="lazy" class="d-none d-lg-block d-md-block w-100 blurred-bg" alt="Business tax services" width="1024" height="1024">
                 <div class="carousel-caption d-none d-md-block text-success" style="background-color: #0e4101;">
                   <h3 class="fs-1 fw-bold animated slideInDown" style="color: #ddf0f6;">Business Tax</h3>
-                  <p class="fs-5" style="color: #ddf0f6;">Expert tax consulting and compliance solutions tailored for
-                    your business needs.
+                  <p class="fs-5" style="color: #ddf0f6;">Accurate, compliant returns for sole proprietors, partnerships, S-corps, C-corps and non-profits.
                     <br>
                     <a href="{% url 'business_tax_service' %}" class="my-2 btn btn-light">Learn More</a>
                   </p>
@@ -105,8 +103,7 @@
                 <img src="{% static 'images/old_income_tax_service_img.webp' %}" class="d-none d-lg-block d-md-block w-100 blurred-bg" alt="Income tax preparation services" width="1024" height="1024" loading="lazy">
                 <div class="carousel-caption d-none d-md-block text-success" style="background-color: #0e4101;">
                   <h3 class="fs-1 fw-bold animated slideInDown" style="color: #ddf0f6;">Income Tax</h3>
-                  <p class="fs-5" style="color: #ddf0f6;">Expert income tax services provide tailored solutions for
-                    maximizing refunds and minimizing liabilities.
+                  <p class="fs-5" style="color: #ddf0f6;">Accurate, compliant federal and state returns for individuals and families.
                     <a href="{% url 'income_tax_service' %}" class="btn btn-light me-2">Learn More</a>
                   </p>
                 </div>
@@ -155,65 +152,52 @@
 <section id="services" class="py-5">
   <div class="container">
     <h2 class="text-center mb-4 section-title reveal">Our Services</h2>
-    <div class="row ">
-      <!-- Service 1 -->
-      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.00s">
-        <div class="card service-card h-100">
-          <img src="{% static 'images/bookeeping_service_img.webp' %}" class="card-img-top" alt="Bookkeeping services for small businesses" width="960" height="640" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
-          border-top-right-radius: calc(1.25rem - 1px);
-          border-bottom-left-radius: calc(1.25rem - 1px);
-          border-bottom-right-radius: calc(1.25rem - 1px);
-          width: 100%; 
-          height: 200px;  /* Set a fixed height for all images */
-          object-fit: cover;">
-          <div class="card-body">
-            <h3 class="card-title fw-bold fs-4">Bookkeeping</h3>
-            <p class="card-text">Efficient bookkeeping services ensure accurate financial records and informed business
-              decisions.</p>
-            <a href="{% url 'bookeeping_service' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </div>
+    <article class="svc-panel reveal">
+      <img class="svc-img" src="{% static 'images/_old_business_formation_and_itin_img.webp' %}" alt="Individual and business tax return preparation" width="1024" height="1024" loading="lazy">
+      <div class="svc-panel-body">
+        <span class="svc-num" aria-hidden="true">01</span>
+        <h3>Tax Preparation</h3>
+        <p class="svc-tagline">Individual &amp; Business Returns</p>
+        <p>We prepare accurate, compliant federal and state tax returns for individuals, sole proprietors, partnerships, S-corps, C-corps, and non-profits. Our team stays current on every tax law change so you never leave money on the table.</p>
+        <h4>What's Included</h4>
+        <ul class="svc-list">
+          <li>Individual (Form 1040) and family returns</li>
+          <li>Business returns &mdash; S-Corp, C-Corp, Partnership, LLC</li>
+          <li>Non-profit and trust returns</li>
+          <li>Multi-state and international filings</li>
+          <li>Prior-year amended returns</li>
+        </ul>
+        <div class="svc-actions">
+          <a href="{% url 'income_tax_service' %}" class="btn btn-aq">Individual returns <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="{% url 'business_tax_service' %}" class="btn btn-aq">Business returns <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
-      
-      <!-- Service 2 -->
-      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.12s">
-        <div class="card service-card h-100">
-          <img src="{% static 'images/corporate_tax_new_img.webp' %}" class="card-img-top" alt="Business tax preparation for LLCs and corporations" width="592" height="333" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
-          border-top-right-radius: calc(1.25rem - 1px);
-          border-bottom-left-radius: calc(1.25rem - 1px);
-          border-bottom-right-radius: calc(1.25rem - 1px);
-          width: 100%; 
-          height: 200px;  /* Set a fixed height for all images */
-          object-fit: cover;">
-          <div class="card-body">
-            <h3 class="card-title fw-bold fs-4">Business Tax</h3>
-            <p class="card-text"> Expert tax consulting and compliance solutions tailored for your business needs.</p>
-            <a href="{% url 'business_tax_service' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </div>
+    </article>
+
+    <article class="svc-panel svc-panel-flip reveal">
+      <img class="svc-img" src="{% static 'images/_old_bookeeping_service_img.webp' %}" alt="Bookkeeping services for small businesses" width="1024" height="1024" loading="lazy">
+      <div class="svc-panel-body">
+        <span class="svc-num" aria-hidden="true">02</span>
+        <h3>Bookkeeping</h3>
+        <p class="svc-tagline">Accurate Records. Clear Financials.</p>
+        <p>Sound financial decisions start with clean books. We handle your day-to-day transaction recording, bank reconciliations, accounts payable and receivable, and produce monthly financial statements that give you a real-time picture of your business.</p>
+        <h4>What's Included</h4>
+        <ul class="svc-list">
+          <li>Monthly and quarterly bookkeeping</li>
+          <li>Bank and credit card reconciliation</li>
+          <li>Accounts payable &amp; receivable management</li>
+          <li>Financial statement preparation</li>
+          <li>QuickBooks and cloud accounting support</li>
+        </ul>
+        <div class="svc-actions">
+          <a href="{% url 'bookeeping_service' %}" class="btn btn-aq">More about bookkeeping <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
+    </article>
 
-      <!-- Service 3 -->
-      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.24s">
-        <div class="card service-card h-100">
-          <img src="{% static 'images/income_tax_service_img.webp' %}" class="card-img-top" alt="Individual income tax preparation" width="1400" height="847" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
-          border-top-right-radius: calc(1.25rem - 1px);
-          border-bottom-left-radius: calc(1.25rem - 1px);
-          border-bottom-right-radius: calc(1.25rem - 1px);
-          width: 100%; 
-          height: 200px;  /* Set a fixed height for all images */
-          object-fit: cover;">
-          <div class="card-body">
-            <h3 class="card-title fw-bold fs-4">Individual Tax</h3>
-            <p class="card-text"> Expert income tax services provide tailored solutions for maximizing refunds and
-              minimizing liabilities.</p>
-            <a href="{% url 'income_tax_service' %}" class="btn btn-aq">Learn More <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </div>
-        </div>
-      </div>
-
-
-         <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.00s">
+    <h3 class="text-center mt-5 mb-4 section-title reveal">More Services</h3>
+    <div class="row">
+         <div class="col-lg-5 mb-4 reveal" style="--reveal-delay: 0.00s">
         <div class="card service-card h-100">
           <img src="{% static 'images/business_formation_and_itin_img.webp' %}" class="card-img-top"
             alt="Accounting and tax outsourcing for CPA firms" width="816" height="965" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
@@ -232,7 +216,7 @@
       </div>
 
       <!-- Service 5 -->
-      <div class="col-md-4 mb-4 reveal" style="--reveal-delay: 0.12s">
+      <div class="col-lg-5 mb-4 reveal" style="--reveal-delay: 0.12s">
         <div class="card service-card h-100">
           <img src="{% static 'images/sales_and_use_tax_service.webp' %}" class="card-img-top" alt="Sales and use tax compliance services" width="696" height="650" loading="lazy" style="border-top-left-radius: calc(1.25rem - 1px);
           border-top-right-radius: calc(1.25rem - 1px);
